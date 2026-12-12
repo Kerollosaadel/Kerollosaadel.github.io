@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerollos Garas | Junior Machine Learning Engineer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#050505',
+              900: '#0B0E0D',
+              850: '#101513',
+              800: '#161D1A',
+            },
+            neon: {
+              DEFAULT: '#00FF66',
+              dim: '#00CC52',
+              glow: 'rgba(0, 255, 102, 0.15)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #050505;
+      color: #F8FAFC;
+    }
+
+    /* Cyber-technical subtle dot & grid backdrop */
+    .cyber-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 255, 102, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 255, 102, 0.04) 1px, transparent 1px);
+    }
+
+    .glass-obsidian {
+      background: rgba(11, 14, 13, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .neon-border-hover {
+      border-color: #1A221E;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .neon-border-hover:hover {
+      border-color: rgba(0, 255, 102, 0.55);
+      box-shadow: 0 0 24px rgba(0, 255, 102, 0.09);
+    }
+
+    .neon-btn-shadow {
+      box-shadow: 0 0 20px rgba(0, 255, 102, 0.28);
+    }
+    .neon-btn-shadow:hover {
+      box-shadow: 0 0 28px rgba(0, 255, 102, 0.45);
+    }
+
+    /* Institutional Logo Badge Styling */
+    .org-logo-badge {
+      background: linear-gradient(145deg, #0E1311 0%, #050505 100%);
+      border: 1px solid #1E2924;
+      transition: all 0.25s ease;
+    }
+    .group:hover .org-logo-badge,
+    .neon-border-hover:hover .org-logo-badge {
+      border-color: rgba(0, 255, 102, 0.65);
+      box-shadow: 0 0 18px rgba(0, 255, 102, 0.18);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1A221E;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00CC52;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-950 text-slate-50 font-sans antialiased selection:bg-neon selection:text-obsidian-950 overflow-x-hidden">
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-obsidian-900 text-slate-50 shadow-2xl border border-neon/40 text-xs sm:text-sm font-mono">
+      <i data-lucide="terminal" class="w-4 h-4 text-neon shrink-0"></i>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Sticky Minimal Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full border-b border-[#1A221E] glass-obsidian">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-neon/10 border border-neon/50 flex items-center justify-center text-neon font-mono font-bold text-sm group-hover:bg-neon group-hover:text-obsidian-950 transition-all">
+            KG_
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-50 leading-none">
+              Kerollos Garas
+            </span>
+            <span class="font-mono text-[10px] text-neon/80 tracking-wider mt-0.5 hidden sm:inline">
+              ML // NLP // AI
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-400">
+          <a href="#about" class="hover:text-neon transition-colors">About</a>
+          <a href="#projects" class="hover:text-neon transition-colors">Projects</a>
+          <a href="#journey" class="hover:text-neon transition-colors">Experience & Training</a>
+          <a href="#skills" class="hover:text-neon transition-colors">Skills</a>
+          <a href="#contact" class="hover:text-neon transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Status Indicator + Quick Copy Email + Mobile Toggle -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Status Indicator Badge -->
+          <div class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-900 border border-[#1A221E] text-xs font-mono text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-neon animate-pulse shadow-[0_0_8px_#00FF66]"></span>
+            <span>Available for Junior ML / AI Roles</span>
+          </div>
+
+          <!-- Quick Copy Email Button -->
+          <button onclick="copyToClipboard('kerollosadel222@gmail.com', 'Email copied: kerollosadel222@gmail.com')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-obsidian-900 hover:bg-neon/10 text-neon border border-neon/40 hover:border-neon text-xs font-mono font-medium transition-all cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Email</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-xl border border-[#1A221E] bg-obsidian-900 text-slate-300 hover:text-neon hover:border-neon/50 transition-colors">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#1A221E] bg-obsidian-950 px-4 pt-3 pb-5 space-y-1.5">
+      <div class="px-3 py-2 mb-2 rounded-xl bg-obsidian-900 border border-[#1A221E] flex items-center gap-2 text-xs font-mono text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
+        <span>Available for Junior ML / AI Roles</span>
+      </div>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-obsidian-900 hover:text-neon">About</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-obsidian-900 hover:text-neon">Projects</a>
+      <a href="#journey" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-obsidian-900 hover:text-neon">Experience & Training</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-obsidian-900 hover:text-neon">Skills</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-mono font-semibold text-neon hover:bg-obsidian-900">Contact</a>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section class="relative overflow-hidden cyber-grid pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-[#1A221E]">
+    <!-- Subtle Ambient Neon Radial Glow -->
+    <div class="pointer-events-none absolute -top-32 left-1/4 w-[520px] h-[340px] bg-neon/10 blur-[130px] rounded-full"></div>
+    <div class="pointer-events-none absolute bottom-0 right-10 w-[380px] h-[240px] bg-emerald-500/5 blur-[110px] rounded-full"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <!-- Terminal / Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-xl bg-obsidian-900 border border-neon/35 text-neon font-mono text-xs sm:text-sm mb-6 shadow-[0_0_15px_rgba(0,255,102,0.08)]">
+          <span>&gt; B.Sc. Computer Science (2026) | NTI ML Trainee</span>
+          <span class="w-1.5 h-4 bg-neon animate-pulse inline-block"></span>
+        </div>
+
+        <!-- Full Name -->
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-50 leading-[1.12]">
+          KEROLLOS ADEL MOSSAD GARAS
+        </h1>
+
+        <!-- Role Headline -->
+        <p class="mt-4 font-mono text-base sm:text-xl lg:text-2xl font-semibold text-neon">
+          Computer Science Graduate | Junior Machine Learning Engineer
+        </p>
+
+        <!-- Concise Verified Bio -->
+        <p class="mt-6 text-base sm:text-lg text-slate-400 leading-relaxed max-w-3xl">
+          Hands-on experience in <span class="text-slate-200 font-medium">Python</span>, data preprocessing, <span class="text-slate-200 font-medium">NLP</span>, and supervised &amp; unsupervised modeling. Delivered the <span class="text-neon font-mono font-medium">ASFOR</span> hybrid AI fake news detection system (<span class="text-slate-200 font-mono">~95.8%</span> accuracy), pairing strong computer science fundamentals with accuracy-critical operational discipline and fast self-directed learning.
+        </p>
+
+        <!-- Primary CTA Buttons & Social Links -->
+        <div class="mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4">
+          <a href="#projects" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-neon hover:bg-neon-dim text-obsidian-950 font-display font-bold text-sm neon-btn-shadow transition-all">
+            <span>Explore Projects</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4 stroke-[2.5]"></i>
+          </a>
+
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 text-slate-50 border border-[#1A221E] hover:border-neon/60 font-medium text-sm transition-all">
+            <span>Get In Touch</span>
+          </a>
+
+          <!-- Direct Social Icon Links -->
+          <div class="flex items-center gap-2.5 sm:ml-2">
+            <a href="https://linkedin.com/in/kerollos-adel-63a0852b1" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="p-3.5 rounded-xl bg-obsidian-900 border border-[#1A221E] text-slate-300 hover:text-neon hover:border-neon/60 transition-all">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+            <a href="https://github.com/Kerollosaadel" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="p-3.5 rounded-xl bg-obsidian-900 border border-[#1A221E] text-slate-300 hover:text-neon hover:border-neon/60 transition-all">
+              <i data-lucide="github" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Understated Metrics / Highlight Strip -->
+      <div class="mt-14 pt-8 border-t border-[#1A221E] grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="p-4 sm:p-5 rounded-2xl bg-obsidian-900/90 border border-[#1A221E] neon-border-hover">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-neon">~95.8%</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-200">ASFOR Model Accuracy</div>
+          <div class="mt-0.5 font-mono text-[11px] text-slate-500">WELFake NLP Pipeline</div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-obsidian-900/90 border border-[#1A221E] neon-border-hover">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-neon">120 Hrs</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-200">NTI ML Track</div>
+          <div class="mt-0.5 font-mono text-[11px] text-slate-500">Data Analysis &amp; Modeling</div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-obsidian-900/90 border border-[#1A221E] neon-border-hover">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-neon">81%</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-200">Huawei HCIA-AI Score</div>
+          <div class="mt-0.5 font-mono text-[11px] text-slate-500">80-Hr AI Certification</div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-obsidian-900/90 border border-[#1A221E] neon-border-hover">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-neon">50+</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-200">Design Assets Delivered</div>
+          <div class="mt-0.5 font-mono text-[11px] text-slate-500">Print &amp; Digital Media</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Education Overview Section -->
+  <section id="about" class="py-20 sm:py-24 border-b border-[#1A221E]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neon">
+            <span>01 // PROFILE &amp; EDUCATION</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-50">
+            Analytical Engineering Meets Operational Precision
+          </h2>
+          <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+            As a Computer Science graduate (B.Sc., 2026) currently advancing through the National Telecommunication Institute (NTI) 120-hour Machine Learning for Data Analysis track, I focus on transforming raw text and tabular datasets into reliable, interpretable ML pipelines.
+          </p>
+          <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+            My technical workflow is reinforced by real-world operational accuracy in enterprise record reconciliation and over five years of freelance visual design—giving me both rigorous quality-control habits and the ability to communicate complex insights clearly.
+          </p>
+        </div>
+
+        <!-- Education Card -->
+        <div class="lg:col-span-5">
+          <div class="p-6 sm:p-7 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-neon/5 blur-2xl rounded-full"></div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <!-- Thebes Academy Custom Vector Emblem -->
+              <div class="org-logo-badge w-14 h-14 rounded-xl flex items-center justify-center shrink-0" title="Thebes Academy">
+                <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 6L6 15L24 24L42 15L24 6Z" stroke="#00FF66" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M12 20V31C12 34.5 17.5 38 24 38C30.5 38 36 34.5 36 31V20" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M24 24V38" stroke="#00FF66" stroke-width="1.6" stroke-dasharray="2 2"/>
+                  <circle cx="24" cy="15" r="2.2" fill="#00FF66"/>
+                </svg>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded-lg bg-obsidian-950 border border-[#1A221E] text-neon">
+                Sep 2022 – Jun 2026
+              </span>
+            </div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-50">
+              Bachelor of Computer Science
+            </h3>
+            <p class="mt-1.5 text-sm font-medium text-slate-300">
+              Thebes Academy - Higher Institute of Computer &amp; Management Sciences
+            </p>
+            <div class="mt-4 pt-4 border-t border-[#1A221E] flex items-center justify-between text-xs font-mono text-slate-400">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-neon"></i>
+                Maadi, Egypt
+              </span>
+              <span class="text-slate-300">B.Sc. Degree</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Technical Projects Section -->
+  <section id="projects" class="py-20 sm:py-24 bg-obsidian-900/40 border-b border-[#1A221E]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-neon">
+            02 // TECHNICAL PROJECTS
+          </div>
+          <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-50">
+            Applied Machine Learning &amp; NLP Systems
+          </h2>
+        </div>
+        <a href="https://github.com/Kerollosaadel" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-neon hover:underline">
+          <span>github.com/Kerollosaadel</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <!-- Project 1: ASFOR -->
+        <article class="group flex flex-col justify-between rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover p-6 sm:p-8">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-mono text-xs font-medium bg-neon/10 text-neon border border-neon/30">
+                Graduation Project
+              </span>
+              <span class="font-mono text-xs text-slate-400">Feb 2026 – May 2026</span>
+            </div>
+
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-50 group-hover:text-neon transition-colors">
+              ASFOR – Hybrid AI Fake News Detection System
+            </h3>
+
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-400 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-neon mt-0.5">&gt;</span>
+                <span>Engineered a Python NLP preprocessing pipeline (tokenization, stop-word removal, lemmatization, TF-IDF) and trained supervised classification models on the WELFake dataset, achieving <strong class="text-slate-100 font-mono">~95.8% accuracy</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-neon mt-0.5">&gt;</span>
+                <span>Integrated <strong class="text-slate-200">Llama 3.1 8B</strong> via the <strong class="text-slate-200">Groq Cloud API</strong> to generate clear, human-readable explanations for model predictions.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-[#1A221E]">
+            <!-- Monospace Tech Tags -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">Python</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">NLP</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">TF-IDF</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">Supervised ML</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">Llama 3.1 8B</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">Groq Cloud API</span>
+            </div>
+
+            <button onclick="openProjectModal('asfor')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-950 hover:bg-neon text-neon hover:text-obsidian-950 border border-neon/40 font-mono text-xs font-semibold transition-all cursor-pointer">
+              <span>Inspect Architecture Breakdown</span>
+              <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 2: Symptom-Based Disease Prediction Chatbot -->
+        <article class="group flex flex-col justify-between rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover p-6 sm:p-8">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-mono text-xs font-medium bg-neon/10 text-neon border border-neon/30">
+                NTI–Huawei HCIA-AI Track
+              </span>
+              <span class="font-mono text-xs text-slate-400">Feb 2025</span>
+            </div>
+
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-50 group-hover:text-neon transition-colors">
+              Symptom-Based Disease Prediction Chatbot
+            </h3>
+
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-400 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-neon mt-0.5">&gt;</span>
+                <span>Developed a Python NLP chatbot using <strong class="text-slate-200">NLTK</strong> (tokenization, stemming, and keyword extraction) to process user-entered symptom queries.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-neon mt-0.5">&gt;</span>
+                <span>Mapped extracted symptom keywords to a structured disease knowledge base with ranked confidence scores for transparent diagnostic assistance.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-[#1A221E]">
+            <!-- Monospace Tech Tags -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">Python</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">NLTK</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">NLP</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">Tokenization</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">Stemming</span>
+            </div>
+
+            <button onclick="openProjectModal('chatbot')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-950 hover:bg-neon text-neon hover:text-obsidian-950 border border-neon/40 font-mono text-xs font-semibold transition-all cursor-pointer">
+              <span>Inspect Architecture Breakdown</span>
+              <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Experience & Training Timeline -->
+  <section id="journey" class="py-20 sm:py-24 border-b border-[#1A221E]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <div class="font-mono text-xs uppercase tracking-widest text-neon">
+          03 // EXPERIENCE &amp; CREDENTIALS
+        </div>
+        <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-50">
+          Training, Certifications &amp; Work History
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Left Column: Training & Certifications (7 Cols) -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-2 rounded-xl bg-neon/10 border border-neon/30 text-neon">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-50">Training &amp; Certifications</h3>
+          </div>
+
+          <div class="relative pl-6 border-l border-[#1A221E] space-y-5">
+            <!-- 1. NTI ML -->
+            <div class="relative">
+              <span class="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-neon shadow-[0_0_10px_#00FF66]"></span>
+              <div class="p-5 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+                <div class="flex items-start gap-4">
+                  <!-- NTI (National Telecommunication Institute) Logo Badge -->
+                  <div class="org-logo-badge w-13 h-13 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center shrink-0 p-1.5" title="National Telecommunication Institute (NTI)">
+                    <svg viewBox="0 0 56 56" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="4" y="4" width="48" height="48" rx="10" stroke="#00FF66" stroke-width="1.5" stroke-opacity="0.35"/>
+                      <path d="M12 18C18 11 38 11 44 18" stroke="#00FF66" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M16 22C21 17 35 17 40 22" stroke="#00FF66" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.75"/>
+                      <text x="28" y="37" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-weight="800" font-size="14" letter-spacing="1">NTI</text>
+                      <circle cx="28" cy="43" r="2" fill="#00FF66"/>
+                    </svg>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="font-display font-bold text-base text-slate-50">
+                        National Telecommunication Institute (NTI)
+                      </h4>
+                      <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-neon/10 text-neon border border-neon/30">
+                        Present
+                      </span>
+                    </div>
+                    <p class="font-mono text-xs text-neon/90 mt-1">
+                      Machine Learning for Data Analysis Trainee (120 hrs)
+                    </p>
+                    <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+                      End-to-end Python ML workflows with Pandas, NumPy, Matplotlib, and Seaborn: exploratory data analysis (EDA), preprocessing, feature encoding, scaling, and supervised &amp; unsupervised modeling.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Google Build with AI -->
+            <div class="relative">
+              <span class="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              <div class="p-5 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+                <div class="flex items-start gap-4">
+                  <!-- Google for Developers Logo Badge -->
+                  <div class="org-logo-badge w-13 h-13 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center shrink-0 p-1.5" title="Google for Developers">
+                    <svg viewBox="0 0 56 56" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M22 20L12 28L22 36" stroke="#00FF66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M34 20L44 28L34 36" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M30 16L26 40" stroke="#00FF66" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.8"/>
+                    </svg>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="font-display font-bold text-base text-slate-50">
+                        Google for Developers – Build with AI: Masr Edition
+                      </h4>
+                      <span class="font-mono text-xs text-slate-400">Jun 2026</span>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-400">
+                      Completed hands-on workshops and labs on building generative AI and LLM-powered workflows.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Huawei HCIA-AI -->
+            <div class="relative">
+              <span class="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              <div class="p-5 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+                <div class="flex items-start gap-4">
+                  <!-- NTI & Huawei ICT Academy Dual Emblem Badge -->
+                  <div class="org-logo-badge w-13 h-13 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center shrink-0 p-1.5" title="NTI & Huawei ICT Academy Egypt">
+                    <svg viewBox="0 0 56 56" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <!-- Huawei-inspired Petal Fan + AI Core -->
+                      <path d="M28 28L20 13C23 11.5 26 11.5 28 13V28Z" fill="#00FF66" fill-opacity="0.85"/>
+                      <path d="M28 28L36 13C33 11.5 30 11.5 28 13V28Z" fill="#00FF66" fill-opacity="0.55"/>
+                      <path d="M28 28L12 21C13.5 18 16 16.5 18.5 17L28 28Z" fill="#F8FAFC" fill-opacity="0.85"/>
+                      <path d="M28 28L44 21C42.5 18 40 16.5 37.5 17L28 28Z" fill="#F8FAFC" fill-opacity="0.85"/>
+                      <path d="M28 28L11 30C11.5 27 13 25 15.5 25L28 28Z" fill="#00FF66" fill-opacity="0.45"/>
+                      <path d="M28 28L45 30C44.5 27 43 25 40.5 25L28 28Z" fill="#00FF66" fill-opacity="0.45"/>
+                      <text x="28" y="44" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9.5" letter-spacing="0.5">HUAWEI AI</text>
+                    </svg>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="font-display font-bold text-base text-slate-50">
+                        NTI &amp; Huawei ICT Academy Egypt
+                      </h4>
+                      <span class="font-mono text-xs text-slate-400">Feb 2025</span>
+                    </div>
+                    <p class="font-mono text-xs text-neon/90 mt-1">
+                      HCIA-Artificial Intelligence Certification (80 hrs, Score: 81%)
+                    </p>
+                    <p class="mt-2 text-sm text-slate-400">
+                      Completed the HCIA-AI V3.5 course covering AI fundamentals, neural network concepts, and applied machine learning workflows.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. ITIDA & TIEC -->
+            <div class="relative">
+              <span class="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              <div class="p-5 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+                <div class="flex items-start gap-4">
+                  <!-- ITIDA & TIEC innovEgypt Logo Badge -->
+                  <div class="org-logo-badge w-13 h-13 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center shrink-0 p-1.5" title="ITIDA & TIEC - innovEgypt">
+                    <svg viewBox="0 0 56 56" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M28 10C21.5 10 17 14.5 17 20.5C17 24.5 19.2 27.5 22 30H34C36.8 27.5 39 24.5 39 20.5C39 14.5 34.5 10 28 10Z" stroke="#00FF66" stroke-width="2.2"/>
+                      <path d="M23 34H33" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M25 38H31" stroke="#00FF66" stroke-width="2" stroke-linecap="round"/>
+                      <circle cx="28" cy="20" r="3" fill="#00FF66"/>
+                      <text x="28" y="48" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-weight="700" font-size="8.5" letter-spacing="0.4">ITIDA·TIEC</text>
+                    </svg>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="font-display font-bold text-base text-slate-50">
+                        ITIDA &amp; TIEC – innovEgypt Program: Startup &amp; Innovation (45 hrs)
+                      </h4>
+                      <span class="font-mono text-xs text-slate-400">Feb 2025</span>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-400">
+                      Trained in ideation, design thinking, business modeling, and technical product pitching.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. 365 Data Science -->
+            <div class="relative">
+              <span class="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              <div class="p-5 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+                <div class="flex items-start gap-4">
+                  <!-- 365 Data Science Logo Badge -->
+                  <div class="org-logo-badge w-13 h-13 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center shrink-0 p-1.5" title="365 Data Science">
+                    <svg viewBox="0 0 56 56" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="28" cy="24" r="13" stroke="#00FF66" stroke-width="2" stroke-dasharray="62 14"/>
+                      <text x="28" y="28" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11.5">365</text>
+                      <text x="28" y="46" text-anchor="middle" fill="#00FF66" font-family="JetBrains Mono, monospace" font-weight="700" font-size="8" letter-spacing="0.6">DATA SCI</text>
+                    </svg>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="font-display font-bold text-base text-slate-50">
+                        365 Data Science – Git &amp; GitHub Professional Training
+                      </h4>
+                      <span class="font-mono text-xs text-slate-400">Nov 2024</span>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-400">
+                      Practiced version control, branching strategies, pull requests, and collaborative repository management.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. CIB Egypt -->
+            <div class="relative">
+              <span class="absolute -left-[29px] top-6 w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+              <div class="p-5 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+                <div class="flex items-start gap-4">
+                  <!-- Commercial International Bank (CIB Egypt) Logo Badge -->
+                  <div class="org-logo-badge w-13 h-13 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center shrink-0 p-1.5" title="Commercial International Bank (CIB Egypt)">
+                    <svg viewBox="0 0 56 56" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <polygon points="28,8 46,24 28,40 10,24" stroke="#00FF66" stroke-width="2" fill="#00FF66" fill-opacity="0.06"/>
+                      <text x="28" y="28" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" letter-spacing="0.8">CIB</text>
+                      <text x="28" y="49" text-anchor="middle" fill="#00FF66" font-family="JetBrains Mono, monospace" font-weight="600" font-size="7.5" letter-spacing="0.8">EGYPT</text>
+                    </svg>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="font-display font-bold text-base text-slate-50">
+                        Commercial International Bank (CIB Egypt)
+                      </h4>
+                      <span class="font-mono text-xs text-slate-400">Aug 2024 – Sep 2024</span>
+                    </div>
+                    <p class="font-mono text-xs text-slate-300 mt-1">
+                      Summer Internship: Data &amp; Operations Intern
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Work Experience (5 Cols) -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-2 rounded-xl bg-neon/10 border border-neon/30 text-neon">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-50">Work Experience</h3>
+          </div>
+
+          <div class="space-y-6">
+            <!-- MG Impex -->
+            <div class="p-6 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+              <div class="flex items-center justify-between gap-3">
+                <!-- MG Impex Monogram Badge -->
+                <div class="org-logo-badge w-12 h-12 rounded-xl flex items-center justify-center shrink-0" title="MG Impex">
+                  <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="6" width="36" height="36" rx="8" stroke="#00FF66" stroke-width="1.8"/>
+                    <text x="24" y="29" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-weight="800" font-size="14">MG</text>
+                  </svg>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-obsidian-950 border border-[#1A221E] text-slate-300">
+                  Jul 2026 – Nov 2026
+                </span>
+              </div>
+              <h4 class="mt-4 font-display font-bold text-lg text-slate-50">
+                Data Entry &amp; Operations Specialist
+              </h4>
+              <p class="font-mono text-xs text-neon mt-0.5">MG Impex</p>
+              <ul class="mt-4 space-y-3 text-sm text-slate-400 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="font-mono text-neon mt-0.5">&gt;</span>
+                  <span>Validated and processed commercial invoices and product returns in an enterprise accounting system under strict quality-control checks.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="font-mono text-neon mt-0.5">&gt;</span>
+                  <span>Reconciled daily operational records in Microsoft Excel to resolve discrepancies and compiled structured billing documentation for reporting.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Freelance Graphic Designer -->
+            <div class="p-6 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+              <div class="flex items-center justify-between gap-3">
+                <!-- Freelance Graphic Design Vector Badge -->
+                <div class="org-logo-badge w-12 h-12 rounded-xl flex items-center justify-center shrink-0" title="Freelance Graphic Designer">
+                  <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 8L38 22L28 38H20L10 22L24 8Z" stroke="#00FF66" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="24" cy="23" r="3" fill="#F8FAFC"/>
+                    <path d="M24 8V20" stroke="#00FF66" stroke-width="1.6"/>
+                  </svg>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-neon/10 border border-neon/30 text-neon">
+                  Jul 2020 – Present
+                </span>
+              </div>
+              <h4 class="mt-4 font-display font-bold text-lg text-slate-50">
+                Freelance Graphic Designer
+              </h4>
+              <p class="font-mono text-xs text-neon mt-0.5">Self-Employed</p>
+              <ul class="mt-4 space-y-3 text-sm text-slate-400 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="font-mono text-neon mt-0.5">&gt;</span>
+                  <span>Designed 50+ print and digital assets (educational booklets, book covers, social media graphics) in Adobe Photoshop and Canva, managing client requirements, revisions, and deadlines.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Technical Arsenal (Skills & Languages Grid) -->
+  <section id="skills" class="py-20 sm:py-24 bg-obsidian-900/40 border-b border-[#1A221E]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <div class="font-mono text-xs uppercase tracking-widest text-neon">
+          04 // TECHNICAL ARSENAL
+        </div>
+        <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-50">
+          Skills, Tools &amp; Languages
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Category 1: Programming & Data Libraries -->
+        <div class="p-6 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="p-2.5 rounded-xl bg-neon/10 border border-neon/30 text-neon">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-50">Programming &amp; Data Libraries</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Python</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">C++</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Pandas</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">NumPy</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Matplotlib</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Seaborn</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">NLTK</span>
+          </div>
+        </div>
+
+        <!-- Category 2: Machine Learning & AI -->
+        <div class="p-6 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="p-2.5 rounded-xl bg-neon/10 border border-neon/30 text-neon">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-50">Machine Learning &amp; AI</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Supervised &amp; Unsupervised Learning</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Data Preprocessing</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Feature Engineering</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Natural Language Processing (NLP)</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">LLM API Integration</span>
+          </div>
+        </div>
+
+        <!-- Category 3: Tools & Platforms -->
+        <div class="p-6 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="p-2.5 rounded-xl bg-neon/10 border border-neon/30 text-neon">
+              <i data-lucide="wrench" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-50">Tools &amp; Platforms</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Git</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">GitHub</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Jupyter Notebook</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">VS Code</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Microsoft Office Suite (Excel, Word, PowerPoint)</span>
+          </div>
+        </div>
+
+        <!-- Category 4: Design -->
+        <div class="p-6 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="p-2.5 rounded-xl bg-neon/10 border border-neon/30 text-neon">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-50">Design</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Adobe Photoshop</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Canva</span>
+          </div>
+        </div>
+
+        <!-- Category 5: Soft Skills -->
+        <div class="p-6 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="p-2.5 rounded-xl bg-neon/10 border border-neon/30 text-neon">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-50">Soft Skills</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Analytical Problem-Solving</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Attention to Detail</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Quality Control</span>
+            <span class="px-3 py-1.5 rounded-lg font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-200 hover:border-neon/50 transition-colors">Self-Directed Learning</span>
+          </div>
+        </div>
+
+        <!-- Category 6: Languages -->
+        <div class="p-6 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="p-2.5 rounded-xl bg-neon/10 border border-neon/30 text-neon">
+              <i data-lucide="globe" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-50">Languages</h3>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 text-sm">
+              <span class="font-medium text-slate-200">Arabic</span>
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-xs bg-neon/10 text-neon border border-neon/30">Native</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-sm">
+              <span class="font-medium text-slate-200">English</span>
+              <span class="px-2.5 py-0.5 rounded-md font-mono text-xs bg-obsidian-950 border border-[#1A221E] text-slate-300">Professional Working Proficiency</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contact & Footer Section -->
+  <section id="contact" class="py-20 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Left Contact Details & Interactive Copy Cards -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-neon">
+              05 // CONTACT
+            </div>
+            <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-slate-50">
+              Initiate Connection
+            </h2>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Open to entry-level or junior Machine Learning, NLP, and AI engineering opportunities. Copy my contact details directly or send a message below.
+            </p>
+          </div>
+
+          <div class="space-y-3.5">
+            <!-- Email Copy Card -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="p-2.5 rounded-xl bg-neon/10 border border-neon/30 text-neon shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div class="truncate">
+                  <div class="font-mono text-[11px] uppercase text-slate-500">Email</div>
+                  <a href="mailto:kerollosadel222@gmail.com" class="font-mono text-xs sm:text-sm font-medium text-slate-100 hover:text-neon truncate block">
+                    kerollosadel222@gmail.com
+                  </a>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('kerollosadel222@gmail.com', 'Email copied to clipboard!')" aria-label="Copy Email" class="p-2.5 rounded-xl bg-obsidian-950 hover:bg-neon/10 border border-[#1A221E] hover:border-neon/50 text-slate-400 hover:text-neon transition-all shrink-0 cursor-pointer">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Phone Copy Card -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-obsidian-900 border border-[#1A221E] neon-border-hover">
+              <div class="flex items-center gap-3.5">
+                <div class="p-2.5 rounded-xl bg-neon/10 border border-neon/30 text-neon shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] uppercase text-slate-500">Phone</div>
+                  <a href="tel:+201021423020" class="font-mono text-xs sm:text-sm font-medium text-slate-100 hover:text-neon">
+                    +20 102 142 3020
+                  </a>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('+20 102 142 3020', 'Phone number copied to clipboard!')" aria-label="Copy Phone" class="p-2.5 rounded-xl bg-obsidian-950 hover:bg-neon/10 border border-[#1A221E] hover:border-neon/50 text-slate-400 hover:text-neon transition-all shrink-0 cursor-pointer">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Location Card -->
+            <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-obsidian-900 border border-[#1A221E]">
+              <div class="p-2.5 rounded-xl bg-neon/10 border border-neon/30 text-neon shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] uppercase text-slate-500">Location</div>
+                <div class="font-mono text-xs sm:text-sm font-medium text-slate-100">Giza, Egypt</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Buttons -->
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="https://linkedin.com/in/kerollos-adel-63a0852b1" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-obsidian-900 border border-[#1A221E] hover:border-neon/60 hover:text-neon font-mono text-xs font-medium text-slate-200 transition-all">
+              <i data-lucide="linkedin" class="w-4 h-4 text-neon"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/Kerollosaadel" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-obsidian-900 border border-[#1A221E] hover:border-neon/60 hover:text-neon font-mono text-xs font-medium text-slate-200 transition-all">
+              <i data-lucide="github" class="w-4 h-4 text-neon"></i>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Message Form -->
+        <div class="lg:col-span-7">
+          <div class="p-6 sm:p-8 rounded-2xl bg-obsidian-900 border border-[#1A221E]">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-display text-lg font-bold text-slate-50">
+                Send a Direct Message
+              </h3>
+              <span class="font-mono text-xs text-neon/80">status: ready</span>
+            </div>
+
+            <form id="contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block font-mono text-xs text-slate-400 mb-1.5">Your Name</label>
+                  <input type="text" id="sender-name" required placeholder="Alex Mercer" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-[#1A221E] text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-neon transition-colors" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block font-mono text-xs text-slate-400 mb-1.5">Email Address</label>
+                  <input type="email" id="sender-email" required placeholder="alex@company.com" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-[#1A221E] text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-neon transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="subject" class="block font-mono text-xs text-slate-400 mb-1.5">Subject</label>
+                <input type="text" id="subject" required placeholder="Junior Machine Learning Role / Collaboration" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-[#1A221E] text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-neon transition-colors" />
+              </div>
+
+              <div>
+                <label for="message" class="block font-mono text-xs text-slate-400 mb-1.5">Message</label>
+                <textarea id="message" rows="4" required placeholder="Hello Kerollos, I reviewed your portfolio and would like to discuss..." class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-[#1A221E] text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-neon transition-colors"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-neon hover:bg-neon-dim text-obsidian-950 font-display font-bold text-sm neon-btn-shadow transition-all cursor-pointer">
+                <span>Transmit Message</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+
+              <!-- Form Confirmation Banner -->
+              <div id="form-confirmation" class="hidden mt-4 p-4 rounded-xl bg-neon/10 border border-neon/40 text-slate-100 text-xs sm:text-sm">
+                <div class="flex items-start gap-3">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-neon shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-mono font-semibold text-neon">Message logged successfully.</p>
+                    <p class="mt-1 text-slate-300">Thank you for reaching out. For immediate direct correspondence, email <span class="font-mono text-neon underline">kerollosadel222@gmail.com</span>.</p>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Cyber Footer -->
+  <footer class="border-t border-[#1A221E] py-8 bg-obsidian-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500">
+      <div>
+        &copy; 2026 <span class="text-slate-300">KEROLLOS ADEL MOSSAD GARAS</span> // ALL RIGHTS RESERVED.
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#about" class="hover:text-neon transition-colors">About</a>
+        <a href="#projects" class="hover:text-neon transition-colors">Projects</a>
+        <a href="#journey" class="hover:text-neon transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-neon transition-colors">Skills</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/85 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-obsidian-900 border border-neon/40 p-6 sm:p-8 shadow-[0_0_40px_rgba(0,255,102,0.12)] max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-badge" class="inline-block px-3 py-1 rounded-lg font-mono text-xs font-medium bg-neon/10 text-neon border border-neon/30">
+            Track
+          </span>
+          <h3 id="modal-title" class="mt-2.5 font-display text-xl sm:text-2xl font-bold text-slate-50">
+            Project Title
+          </h3>
+          <p id="modal-date" class="font-mono text-xs text-slate-400 mt-1">Date</p>
+        </div>
+        <button onclick="closeProjectModal()" aria-label="Close Modal" class="p-2 rounded-xl bg-obsidian-950 border border-[#1A221E] text-slate-400 hover:text-neon hover:border-neon/50 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-5 text-sm text-slate-300 leading-relaxed">
+        <p id="modal-summary"></p>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-obsidian-950 border border-[#1A221E]">
+          <h4 class="font-mono font-semibold text-neon text-xs uppercase tracking-wider mb-3">
+            &gt; Architecture &amp; Implementation Breakdown
+          </h4>
+          <ul id="modal-highlights" class="space-y-2.5 text-sm text-slate-300"></ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono font-semibold text-slate-400 text-xs uppercase tracking-wider mb-2.5">
+            Verified Stack
+          </h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="mt-7 pt-4 border-t border-[#1A221E] flex flex-wrap items-center justify-end gap-3">
+        <a href="https://github.com/Kerollosaadel" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neon hover:bg-neon-dim text-obsidian-950 font-mono text-xs font-bold transition-all">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>View GitHub</span>
+        </a>
+        <button onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl bg-obsidian-950 border border-[#1A221E] text-slate-300 hover:text-neon hover:border-neon/50 font-mono text-xs font-semibold transition-all cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Copy to Clipboard with Toast Notification
+    let toastTimeout;
+    function copyToClipboard(text, message) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        showToast(message);
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    // Contact Form Submission Handler
+    const contactForm = document.getElementById('contact-form');
+    const formConfirmation = document.getElementById('form-confirmation');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formConfirmation.classList.remove('hidden');
+      contactForm.reset();
+      showToast('Message logged successfully.');
+    });
+
+    // Project Modal Data & Handlers
+    const projectDetails = {
+      asfor: {
+        badge: 'Graduation Project',
+        title: 'ASFOR – Hybrid AI Fake News Detection System',
+        date: 'Feb 2026 – May 2026',
+        summary: 'A hybrid AI fake news detection system engineered to combine high-accuracy supervised NLP classification with transparent, LLM-generated natural language explanations.',
+        highlights: [
+          'Built an end-to-end Python NLP preprocessing pipeline performing tokenization, stop-word removal, lemmatization, and TF-IDF vectorization.',
+          'Trained and evaluated supervised classification models on the WELFake dataset, reaching ~95.8% classification accuracy.',
+          'Integrated Llama 3.1 8B via the Groq Cloud API to translate classification outputs into clear, human-readable reasoning.'
+        ],
+        tags: ['Python', 'NLP', 'TF-IDF', 'Supervised ML', 'Llama 3.1 8B', 'Groq Cloud API']
+      },
+      chatbot: {
+        badge: 'NTI–Huawei HCIA-AI Track',
+        title: 'Symptom-Based Disease Prediction Chatbot',
+        date: 'Feb 2025',
+        summary: 'An interactive Python NLP diagnostic assistant built during the NTI–Huawei HCIA-AI track to interpret free-text user symptoms and return ranked condition matches.',
+        highlights: [
+          'Processed user symptom inputs in Python using NLTK tokenization, stemming, and keyword extraction.',
+          'Matched normalized symptom tokens against a structured disease knowledge base.',
+          'Computed and displayed confidence scores to quantify prediction certainty for each matched condition.'
+        ],
+        tags: ['Python', 'NLTK', 'NLP', 'Tokenization', 'Stemming']
+      }
+    };
+
+    const modal = document.getElementById('project-modal');
+
+    function openProjectModal(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+
+      document.getElementById('modal-badge').textContent = data.badge;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-date').textContent = data.date;
+      document.getElementById('modal-summary').textContent = data.summary;
+
+      const highlightsList = document.getElementById('modal-highlights');
+      highlightsList.innerHTML = data.highlights
+        .map(item => `<li class="flex items-start gap-2.5"><span class="font-mono text-neon font-bold">&gt;</span><span>${item}</span></li>`)
+        .join('');
+
+      const tagsContainer = document.getElementById('modal-tags');
+      tagsContainer.innerHTML = data.tags
+        .map(tag => `<span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-obsidian-900 border border-[#1A221E] text-slate-200">${tag}</span>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeProjectModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+  </script>
+</body>
+</html>
